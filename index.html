@@ -1,190 +1,349 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>3AM Brain Spiral</title>
-<link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3AM Brain Spiral — Midnight Best Friend Book & Thought Corkboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div class="room-ambience" aria-hidden="true"></div>
 
-<header class="topbar">
-  <div class="topbar-inner">
-    <h1 class="logo">3AM Brain Spiral</h1>
-    <p class="tagline">The bedside notebook for the thought that won't shut up.</p>
-    <div class="topbar-actions">
-      <button id="lampToggle" class="lamp-toggle" type="button" aria-pressed="false" title="Warm and dim everything for late-night use">
-        <span class="lamp-icon" aria-hidden="true">◐</span>
-        <span class="lamp-label">Bedtime Lamp Mode</span>
+  <!-- Floating Kiro Ghosts Drifting Softly Over the Night Sky -->
+  <div id="floatingGhostsLayer" class="floating-ghosts-layer" aria-hidden="true"></div>
+
+  <!-- First-Time Walkthrough Pop-up (Next / Skip) -->
+  <div id="guideBackdrop" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="guide-card">
+      <div class="guide-top">
+        <span id="guideStepTag" class="guide-badge">Step 1 of 4</span>
+        <button id="skipGuideBtn" class="link-btn" type="button">Skip ✕</button>
+      </div>
+      <div id="guideIcon" class="guide-icon">🫂👻</div>
+      <h2 id="guideTitle" class="novel-title">Like a best friend sitting with you at 3 AM</h2>
+      <p id="guideDesc" class="guide-desc">
+        Tell me what’s hurting or spinning in your head. I’ll console you honestly, never repeat the same canned line, and give you a calm step.
+      </p>
+      <div id="guideDots" class="guide-dots"></div>
+      <div class="guide-footer">
+        <button id="prevGuideBtn" class="btn-outline" type="button">← Back</button>
+        <button id="nextGuideBtn" class="btn-solid" type="button">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reality Check & Dissolve Ritual Modal (For Corkboard Sticky Notes) -->
+  <div id="ritualBackdrop" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="notebook-modal">
+      <button id="closeRitualBtn" class="close-circle" type="button" aria-label="Close">✕</button>
+      <span id="ritualCategoryTag" class="paper-tag">Social Replay</span>
+      <h2 id="ritualThoughtTitle" class="ritual-quote">“Did my text sound rude?”</h2>
+
+      <div class="ritual-steps">
+        <label class="ritual-field">
+          <span>1. What my anxious brain claims will happen:</span>
+          <input id="worstCaseInput" type="text" placeholder="e.g., They are mad at me forever..." />
+        </label>
+        <label class="ritual-field">
+          <span>2. What will most likely happen in real life:</span>
+          <input id="realCaseInput" type="text" placeholder="e.g., They were busy and didn’t even notice..." />
+        </label>
+        <div class="ritual-field">
+          <span>3. Will this still matter in...</span>
+          <div class="horizon-pills">
+            <button type="button" class="pill-choice" data-horizon="5 days">5 days?</button>
+            <button type="button" class="pill-choice" data-horizon="5 months">5 months?</button>
+            <button type="button" class="pill-choice" data-horizon="Not at all">Not at all</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ritual-footer">
+        <button id="saveNotesBtn" class="btn-outline" type="button">Save Note 💾</button>
+        <button id="dissolveHoldBtn" class="btn-dissolve" type="button">
+          <span class="hold-fill" id="holdFill"></span>
+          <span class="hold-label">👻 Hold 2s to Let Ghost Dissolve</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="top-header">
+    <div class="brand-wrap">
+      <span class="brand-badge" aria-hidden="true">👻📖</span>
+      <div>
+        <h1 class="brand-title">3AM Brain Spiral 🌙</h1>
+        <p class="brand-sub">A warm late-night best friend book + sticky-note corkboard to quiet your mind. 🕯️</p>
+      </div>
+    </div>
+
+    <div class="top-controls">
+      <button id="cryButton" class="btn-comfort" type="button">
+        💧😭 Feeling like crying / broken right now
+      </button>
+      <a href="#corkboardSection" class="btn-chip link-chip">
+        📌 Sticky Corkboard ↓
+      </a>
+      <button id="ghostToggleBtn" class="btn-chip" type="button">
+        👻 Ghosts: Floating
+      </button>
+      <button id="lampSwitch" class="btn-chip" type="button">
+        🕯️ Dim Lamp
+      </button>
+      <button id="openGuideBtn" class="btn-chip" type="button">
+        ? Guide
       </button>
     </div>
-  </div>
-</header>
+  </header>
 
-<main class="page">
-
-  <!-- ============ 1. CATCH A SPIRAL ============ -->
-  <section class="panel" id="jarPanel" aria-labelledby="jarHeading">
-    <div class="panel-head">
-      <h2 id="jarHeading">Catch a Spiral</h2>
-      <p class="panel-sub">Write the thought down. A thought on paper is a ghost you can negotiate with.</p>
+  <!-- SECTION 1: Open Novel / Book Stage -->
+  <main class="novel-stage">
+    <div class="novel-nav">
+      <button id="prevSpreadBtn" class="page-turn-btn" type="button" disabled>← Previous Page</button>
+      <span id="spreadIndicator" class="spread-label">Pages 1–2 • Best Friend Comfort & Action Step</span>
+      <button id="nextSpreadBtn" class="page-turn-btn" type="button">Next Page →</button>
     </div>
 
-    <form id="catchForm" class="catch-form">
-      <label class="field-label" for="thoughtInput">The looping thought</label>
-      <textarea id="thoughtInput" rows="3" maxlength="240" placeholder="e.g. I said &quot;you too&quot; when the waiter said enjoy your meal. They remember. They always remember." required></textarea>
+    <div class="novel-outer">
+      <div id="pageTurnSheet" class="page-turn-sheet" aria-hidden="true"></div>
 
-      <div class="form-row">
-        <div class="form-col">
-          <label class="field-label" for="categorySelect">Category</label>
-          <select id="categorySelect">
-            <option value="Social Replay">Social Replay</option>
-            <option value="What-If Catastrophe">What-If Catastrophe</option>
-            <option value="Tiny Task Dread">Tiny Task Dread</option>
-            <option value="2AM Existential">2AM Existential</option>
-          </select>
-        </div>
-        <div class="form-col">
-          <label class="field-label" for="noiseSlider">Noise level: <output id="noiseOut" for="noiseSlider">3</output></label>
-          <input type="range" id="noiseSlider" min="1" max="5" step="1" value="3" />
-          <div class="slider-scale" aria-hidden="true">
-            <span>a murmur</span>
-            <span>full 3AM broadcast</span>
-          </div>
-        </div>
-      </div>
+      <!-- SPREAD 1: Best Friend Comfort + Practical Solution -->
+      <section id="spread-1" class="novel-spread active-spread">
+        <div class="page-leaf left-leaf">
+          <div class="page-num">Page 1 ✨</div>
+          <span class="eyebrow">Hey, I’m right here with you 🤍</span>
+          <h2 class="novel-title">Tell me, what’s going on in your heart and mind?</h2>
+          <p class="page-hint">
+            Did someone hurt you, are exams or life making you panic, do you feel lonely or like crying, or is your brain just replaying stuff? Let it out here. 💬
+          </p>
 
-      <div class="form-actions">
-        <button type="submit" class="btn btn-primary">Jar it</button>
-        <button type="button" id="clearExamples" class="btn btn-ghost" hidden>Clear examples</button>
-      </div>
-    </form>
-
-    <div id="thoughtList" class="thought-list" aria-live="polite"></div>
-    <p id="emptyJar" class="empty-note" hidden>The jar is empty. Suspiciously quiet. Enjoy it while it lasts.</p>
-  </section>
-
-  <!-- ============ 3. NIGHTSTAND LEDGER ============ -->
-  <section class="panel" id="ledgerPanel" aria-labelledby="ledgerHeading">
-    <div class="panel-head">
-      <h2 id="ledgerHeading">Nightstand Ledger</h2>
-      <p class="panel-sub">The honest accounting of tonight's mental weather.</p>
-    </div>
-    <div class="ledger-grid">
-      <div class="ledger-card">
-        <span class="ledger-num" id="activeCount">0</span>
-        <span class="ledger-label">Active Ghosts</span>
-      </div>
-      <div class="ledger-card">
-        <span class="ledger-num" id="dissolvedCount">0</span>
-        <span class="ledger-label">Dissolved Spirals</span>
-      </div>
-      <div class="ledger-card ledger-wide">
-        <span class="ledger-num ledger-cat" id="topCategory">—</span>
-        <span class="ledger-label">Most common spiral</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ QUIET ARCHIVE ============ -->
-  <section class="panel" id="archivePanel" aria-labelledby="archiveHeading">
-    <div class="panel-head">
-      <h2 id="archiveHeading">Quiet Archive</h2>
-      <p class="panel-sub">Ghosts that got talked down. They're just receipts now.</p>
-    </div>
-    <div id="archiveList" class="archive-list"></div>
-    <p id="emptyArchive" class="empty-note" hidden>Nothing dissolved yet. The first ghost is always the hardest.</p>
-  </section>
-
-</main>
-
-<!-- ============ 2. TALK THE GHOST DOWN ============ -->
-<div id="drawerOverlay" class="drawer-overlay" hidden></div>
-<aside id="drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
-  <div class="drawer-sheet" id="drawerSheet">
-    <button type="button" class="drawer-close" id="drawerClose" aria-label="Close drawer">✕</button>
-
-    <header class="drawer-head">
-      <h2 id="drawerTitle">Talk the Ghost Down</h2>
-      <p class="drawer-ghost" id="drawerThought">&nbsp;</p>
-      <p class="drawer-meta" id="drawerMeta"></p>
-    </header>
-
-    <ol class="steps">
-      <!-- Step 1 -->
-      <li class="step" id="step1">
-        <h3><span class="step-num">1</span> Name the scream, then the truth</h3>
-        <div class="step-body">
-          <div class="vs">
-            <div class="vs-col">
-              <label class="field-label" for="screamInput">What my brain screams will happen</label>
-              <textarea id="screamInput" rows="2" maxlength="300" placeholder="Total social collapse. Nobody ever texts back again."></textarea>
-            </div>
-            <div class="vs-vs" aria-hidden="true">vs.</div>
-            <div class="vs-col">
-              <label class="field-label" for="truthInput">What will actually happen</label>
-              <textarea id="truthInput" rows="2" maxlength="300" placeholder="Awkward blip. Forgotten by lunch. Nobody is keeping score but you."></textarea>
+          <div class="quick-situations">
+            <span class="small-heading">Or tap what feels closest tonight:</span>
+            <div class="chip-grid">
+              <button type="button" class="sit-chip" data-sit="My thoughts keep looping and replaying and I cannot turn my brain off.">
+                🔁🌪️ Looping thoughts & overthinking
+              </button>
+              <button type="button" class="sit-chip" data-sit="I feel so lonely and heavy inside tonight like nobody really gets it.">
+                🌧️🥀 Lonely & heavy inside
+              </button>
+              <button type="button" class="sit-chip" data-sit="I am stressed and scared about exams, work, or what happens next in my life.">
+                ⚡😰 Stress about exams / future
+              </button>
+              <button type="button" class="sit-chip" data-sit="Someone’s words, silence, or attitude hurt me and I keep replaying it.">
+                💔😶 Hurt by someone’s behavior
+              </button>
             </div>
           </div>
-          <div class="step-actions">
-            <button type="button" class="btn btn-primary" data-next="2">That's the truth</button>
-          </div>
-        </div>
-      </li>
 
-      <!-- Step 2 -->
-      <li class="step" id="step2" hidden>
-        <h3><span class="step-num">2</span> The 5 / 5 test</h3>
-        <div class="step-body">
-          <p class="step-q">Will this matter in 5 days?</p>
-          <div class="pills" data-pillgroup="fiveDays">
-            <button type="button" class="pill" data-value="no">Nope</button>
-            <button type="button" class="pill" data-value="sorta">Regrettably, sorta</button>
-          </div>
-          <p class="step-q">Will this matter in 5 months?</p>
-          <div class="pills" data-pillgroup="fiveMonths">
-            <button type="button" class="pill" data-value="no">Not a chance</button>
-            <button type="button" class="pill" data-value="sorta">Ha. No, but sure</button>
-          </div>
-          <div class="step-actions">
-            <button type="button" class="btn btn-back" data-back="1">Back</button>
-            <button type="button" class="btn btn-primary" data-next="3">Perspective acquired</button>
-          </div>
-        </div>
-      </li>
-
-      <!-- Step 3 -->
-      <li class="step" id="step3" hidden>
-        <h3><span class="step-num">3</span> One tiny step, or dissolve it</h3>
-        <div class="step-body">
-          <label class="field-label" for="tinyStepInput">One tiny 2-minute physical step</label>
-          <input type="text" id="tinyStepInput" maxlength="140" placeholder="Text one sentence back. Or just stand up and drink water." />
-
-          <div class="dissolve-zone">
-            <p class="dissolve-hint">No step needed? Hold the button and let the ghost go.</p>
-            <button type="button" id="dissolveBtn" class="dissolve-btn">
-              <span class="dissolve-fill" aria-hidden="true"></span>
-              <span class="dissolve-text">Hold 2 seconds to dissolve ghost</span>
+          <form id="friendChatForm" class="chat-form">
+            <textarea
+              id="userMessageInput"
+              rows="3"
+              placeholder="Pour it out here... e.g., 'I feel like crying for no reason' or 'I messed up today and can't stop overthinking'..."
+              required
+            ></textarea>
+            <button type="submit" class="btn-solid full-width">
+              Talk to Your Best Friend 🫂✦
             </button>
-            <div class="hold-progress" aria-hidden="true"><div id="holdBar" class="hold-bar"></div></div>
+          </form>
+        </div>
+
+        <div class="book-spine" aria-hidden="true"></div>
+
+        <div class="page-leaf right-leaf">
+          <div class="page-num">Page 2 🕯️</div>
+          <div class="right-top-bar">
+            <span class="eyebrow">Best Friend Corner 🫂</span>
+            <button id="turnRightCorner1" class="corner-turn-tag" type="button">Turn Page ▸</button>
           </div>
 
-          <div class="step-actions">
-            <button type="button" class="btn btn-back" data-back="2">Back</button>
-            <button type="button" class="btn btn-primary" id="finishStepBtn">Log the step & dissolve</button>
+          <div id="chatStream" class="chat-stream" aria-live="polite"></div>
+
+          <div id="actionPlanCard" class="action-plan-card">
+            <div class="action-plan-header">
+              <span>💡🌱 What You Can Do Right Now</span>
+            </div>
+            <p id="actionPlanText" class="action-plan-text">
+              Tell me what’s weighing on you—I’ll console you honestly first, then give you one small, doable step so you don’t feel trapped in your head. 🤍
+            </p>
+            <div id="followUpChips" class="followup-chips"></div>
           </div>
         </div>
-      </li>
-    </ol>
-  </div>
-</aside>
+      </section>
 
-<div id="toast" class="toast" hidden></div>
+      <!-- SPREAD 2: Pop/Calm Racing Thoughts + Slow Breath -->
+      <section id="spread-2" class="novel-spread hidden-spread">
+        <div class="page-leaf left-leaf">
+          <div class="page-num">Page 3 👻</div>
+          <div class="right-top-bar">
+            <span class="eyebrow">Gentle Distraction ✨</span>
+            <button id="turnLeftCorner2" class="corner-turn-tag" type="button">◂ Back Page</button>
+          </div>
+          <h2 class="novel-title">Tap drifting worry ghosts to calm them down</h2>
+          <p class="page-hint">
+            When your mind is racing or heavy, tapping each floating ghost turns loud midnight noise into quiet calm. 👻🌿
+          </p>
 
-<footer class="footer">
-  <p>Nothing here diagnoses anything. It's just a lamp, a jar, and a very patient notebook. All data lives in your own browser.</p>
-</footer>
+          <div class="bubble-arena" id="bubbleArena">
+            <div class="arena-top">
+              <span>Ghosts calmed: <strong id="poppedCount">0</strong> ✨</span>
+              <button id="refillBubblesBtn" class="mini-action" type="button">👻+ More Ghosts</button>
+            </div>
+          </div>
+        </div>
 
-<script src="app.js"></script>
+        <div class="book-spine" aria-hidden="true"></div>
+
+        <div class="page-leaf right-leaf">
+          <div class="page-num">Page 4 🌬️</div>
+          <div class="right-top-bar">
+            <span class="eyebrow">Slow Down Together 🕯️</span>
+            <button id="turnRightCorner2" class="corner-turn-tag" type="button">Turn Page ▸</button>
+          </div>
+          <h2 class="novel-title">60 Seconds of Gentle Breathing</h2>
+          <p class="page-hint">
+            When your chest aches or tears sting your eyes, breathe slowly with the warm light. You’re safe here. 🤍
+          </p>
+
+          <div class="breath-box">
+            <div id="breathCircle" class="breath-circle">
+              <span id="breathWord">Ready 🕯️</span>
+            </div>
+            <p id="breathHint" class="breath-hint">
+              4 sec breathe in slowly • 4 sec breathe out & drop your shoulders
+            </p>
+            <button id="startBreathBtn" class="btn-outline" type="button">
+              ▶ Start Breathing 🌬️
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SPREAD 3: Best Friend Truths & Relief Check-In -->
+      <section id="spread-3" class="novel-spread hidden-spread">
+        <div class="page-leaf left-leaf">
+          <div class="page-num">Page 5 🌟</div>
+          <div class="right-top-bar">
+            <span class="eyebrow">Soft Truths for Hurting Nights 🌙</span>
+            <button id="turnLeftCorner3" class="corner-turn-tag" type="button">◂ Back Page</button>
+          </div>
+          <h2 class="novel-title">A note from someone who cares</h2>
+
+          <div class="quote-box">
+            <p id="friendQuote" class="friend-quote">
+              “At 3 AM, your tired mind turns tiny cracks into giant walls. You don’t have to fix your whole life tonight—just let yourself breathe and rest. 🌙🤍”
+            </p>
+            <div class="quote-btns">
+              <button id="prevQuoteBtn" class="btn-outline" type="button">← Previous</button>
+              <button id="nextQuoteBtn" class="btn-solid" type="button">Another Comfort Note →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="book-spine" aria-hidden="true"></div>
+
+        <div class="page-leaf right-leaf">
+          <div class="page-num">Page 6 🌿</div>
+          <span class="eyebrow">How Are You Holding Up? 🫂</span>
+          <h2 class="novel-title">How does your heart feel right now?</h2>
+          <p class="page-hint">
+            Be honest with yourself—there’s zero pressure here.
+          </p>
+
+          <div class="relief-choices">
+            <button type="button" class="relief-option" data-mood="lighter">
+              😌🌿 A little lighter and less alone now
+            </button>
+            <button type="button" class="relief-option" data-mood="still-stuck">
+              🌀🫂 Still hurting or stuck—let’s keep talking
+            </button>
+            <button type="button" class="relief-option" data-mood="sleepy">
+              😴🕯️ Ready to dim the lamp and rest my eyes
+            </button>
+          </div>
+
+          <p id="moodResultMsg" class="mood-result"></p>
+        </div>
+      </section>
+    </div>
+
+    <!-- SECTION 2: Scroll Down for Pinned Sticky-Note Corkboard & Saved Archive -->
+    <section id="corkboardSection" class="corkboard-wrapper" aria-label="Pinned Thought Corkboard">
+      <div class="section-divider">
+        <span>📌 Scroll Down • Pin & Save Your Thoughts on the Corkboard</span>
+      </div>
+
+      <div class="desk-board-grid">
+        <!-- Left Ruled Notebook Pad -->
+        <div class="ruled-pad">
+          <div class="margin-stripe" aria-hidden="true"></div>
+          <span class="eyebrow">Saved Locally on Your Desk 💾</span>
+          <h2 class="novel-title">Pin a Thought to Your Corkboard</h2>
+          <p class="page-hint">
+            Write down a recurring thought so it stays saved on your board—click any sticky note later to reality-check it or dissolve it. 📌👻
+          </p>
+
+          <form id="pinNoteForm" class="pin-form">
+            <textarea
+              id="pinThoughtInput"
+              rows="3"
+              maxlength="220"
+              placeholder="e.g., 'I keep worrying about how I sounded in class today'..."
+              required
+            ></textarea>
+
+            <div class="pin-row">
+              <label class="pin-label">
+                Category:
+                <select id="pinCategorySelect">
+                  <option value="Social Replay">😳 Social Replay</option>
+                  <option value="What-If Catastrophe">🌪️ What-If Catastrophe</option>
+                  <option value="Tiny Task Dread">📎 Tiny Task Dread</option>
+                  <option value="2AM Existential">🌌 2AM Existential</option>
+                </select>
+              </label>
+
+              <label class="pin-label">
+                Noise level: <strong id="noiseValLabel">3/5</strong>
+                <input id="noiseRangeInput" type="range" min="1" max="5" value="3" />
+              </label>
+            </div>
+
+            <button type="submit" class="btn-solid full-width">
+              📌 Pin & Save Sticky Note
+            </button>
+          </form>
+
+          <div class="ledger-strip">
+            <div><strong id="awakeStat">0</strong><span>Pinned</span></div>
+            <div><strong id="dissolvedStat">0</strong><span>Dissolved</span></div>
+            <div><strong id="triggerStat">—</strong><span>Top Loop</span></div>
+          </div>
+        </div>
+
+        <!-- Right Corkboard -->
+        <div class="corkboard-panel">
+          <div class="cork-header">
+            <div>
+              <h3 class="cork-title">📌 Your Saved Sticky-Note Corkboard</h3>
+              <p class="cork-sub">Click any sticky note to reality-check it or hold 2s to dissolve the ghost.</p>
+            </div>
+            <div class="cork-tabs">
+              <button id="showPinnedTab" class="cork-tab active" type="button">Pinned (<span id="pinnedTabCount">0</span>)</button>
+              <button id="showArchiveTab" class="cork-tab" type="button">Quiet Archive (<span id="archiveTabCount">0</span>)</button>
+            </div>
+          </div>
+
+          <div id="stickyCardsGrid" class="sticky-cards-grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
 </body>
 </html>

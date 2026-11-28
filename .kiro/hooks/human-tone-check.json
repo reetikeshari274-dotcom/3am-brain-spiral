@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Human Tone Check (UI Copy)",
+      "trigger": "PostFileSave",
+      "matcher": "(index\\.html|app\\.js)$",
+      "description": "Scans index.html and app.js for AI-slop marketing phrases in UI copy and reports flagged lines so the tone stays warm, human, and accessible.",
+      "action": {
+        "type": "command",
+        "command": "powershell -NoProfile -Command \"$bad=@('leverage','robust','seamless','delve','unlock','empower','game-changer','revolutionize','synergy','cutting-edge','elevate your','transform your','AI-powered','next-level','supercharge'); $hits=@(); foreach($f in @('index.html','app.js')){ if(Test-Path $f){ $m=Select-String -Path $f -Pattern (($bad -join '|')) -AllMatches -CaseSensitive:$false; foreach($x in $m){ $hits += ('{0}:{1}: {2}' -f $x.Filename,$x.LineNumber,$x.Line.Trim()) } } }; if($hits){ Write-Output 'UI copy tone check flagged possible AI-slop phrases:'; $hits | Select-Object -Unique | ForEach-Object { Write-Output ('  ' + $_) }; Write-Output 'Rewrite flagged lines to keep the UI copy warm, human, specific, and screen-reader friendly.' } else { Write-Output 'Tone check passed: UI copy stays warm, human, and accessible.' }\"",
+        "timeout": 30
+      }
+    }
+  ]
+}
