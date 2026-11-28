@@ -1,17 +1,25 @@
+Markdown
 <div align="center">
 
 # 👻 3AM Brain Spiral 🕯️
+### *A cozy, haunting midnight companion book & persistent sticky-note corkboard for when your mind won't quiet down.*
 
-### *A late-night sanctuary for the thought that won't shut up.*
+[![Live Demo](https://img.shields.io/badge/🕯️_Live_App-Open_Midnight_Book-2e6f40?style=for-the-badge)](https://reetikeshari274-dotcom.github.io/3am-brain-spiral/)
+[![Demo Video](https://img.shields.io/badge/🎬_Video_Demo-Watch_on_YouTube-b84a39?style=for-the-badge)](https://www.youtube.com/watch?v=KvS15MqbBi4)
+[![Built with Kiro](https://img.shields.io/badge/👻_Built_with-Kiro_IDE-5c4b8a?style=for-the-badge)](#how-it-was-built-with-kiro)
+[![License: MIT](https://img.shields.io/badge/📜_License-MIT-d4a359?style=for-the-badge)](./LICENSE)
 
-[![Live Sanctuary](https://img.shields.io/badge/🕯️_Live_App-Open_at_3AM-e89f54?style=for-the-badge&labelColor=161311)](https://reetikeshari274-dotcom.github.io/3am-brain-spiral/)
-[![Demo Video](https://img.shields.io/badge/🎬_Video_Demo-Watch_on_YouTube-7d9b76?style=for-the-badge&labelColor=161311)](https://www.youtube.com/watch?v=KvS15MqbBi4)
-[![Built with Kiro](https://img.shields.io/badge/👻_Built_with-Kiro_IDE-f4ede2?style=for-the-badge&labelColor=161311)](#how-kiro-steering-was-used)
-[![License: MIT](https://img.shields.io/badge/📜_License-MIT-e89f54?style=for-the-badge&labelColor=161311)](./LICENSE)
-
-*Built for **Kiroween 2026** — Category: **Costume Contest** 🎃👻*
+*Submitted to **Kiroween 2026** — Category: **Costume Contest***
 
 </div>
+
+---
+
+## 🌙 Why 3AM Brain Spiral?
+
+At 3 AM, small worries and replayed conversations feel ten times heavier than they do in daylight. Most note-taking or mental-wellness apps feel cold, clinical, and sterile when someone is overwhelmed alone at night.
+
+**3AM Brain Spiral** turns your screen into a warm bedside-lamp desk—complete with drifting Kiro-inspired ghosts, an interactive 3D page-turning journal, and a persistent sticky-note corkboard—designed to feel like sitting beside a close friend until you're ready to sleep.
 
 ---
 
