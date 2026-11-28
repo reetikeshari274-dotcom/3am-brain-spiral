@@ -15,16 +15,17 @@ Markdown
 
 ---
 
+> *"You replay the awkward silence. You catastrophize the 'Okay.' text. You draft the email, delete it, draft it again.*  
+> *3AM Brain Spiral gives that loop somewhere to go: a bedside notebook, a 3-step reality check, and a hold-to-dissolve button for ghosts you've finally talked down."*
+
+---
+
+
 ## 🌙 Why 3AM Brain Spiral?
 
 At 3 AM, small worries and replayed conversations feel ten times heavier than they do in daylight. Most note-taking or mental-wellness apps feel cold, clinical, and sterile when someone is overwhelmed alone at night.
 
 **3AM Brain Spiral** turns your screen into a warm bedside-lamp desk—complete with drifting Kiro-inspired ghosts, an interactive 3D page-turning journal, and a persistent sticky-note corkboard—designed to feel like sitting beside a close friend until you're ready to sleep.
-
----
-
-> *"You replay the awkward silence. You catastrophize the 'Okay.' text. You draft the email, delete it, draft it again.*  
-> *3AM Brain Spiral gives that loop somewhere to go: a bedside notebook, a 3-step reality check, and a hold-to-dissolve button for ghosts you've finally talked down."*
 
 ---
 
