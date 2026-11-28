@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>3AM Brain Spiral</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <h1 class="logo">3AM Brain Spiral</h1>
+    <p class="tagline">The bedside notebook for the thought that won't shut up.</p>
+    <div class="topbar-actions">
+      <button id="lampToggle" class="lamp-toggle" type="button" aria-pressed="false" title="Warm and dim everything for late-night use">
+        <span class="lamp-icon" aria-hidden="true">◐</span>
+        <span class="lamp-label">Bedtime Lamp Mode</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+
+  <!-- ============ 1. CATCH A SPIRAL ============ -->
+  <section class="panel" id="jarPanel" aria-labelledby="jarHeading">
+    <div class="panel-head">
+      <h2 id="jarHeading">Catch a Spiral</h2>
+      <p class="panel-sub">Write the thought down. A thought on paper is a ghost you can negotiate with.</p>
+    </div>
+
+    <form id="catchForm" class="catch-form">
+      <label class="field-label" for="thoughtInput">The looping thought</label>
+      <textarea id="thoughtInput" rows="3" maxlength="240" placeholder="e.g. I said &quot;you too&quot; when the waiter said enjoy your meal. They remember. They always remember." required></textarea>
+
+      <div class="form-row">
+        <div class="form-col">
+          <label class="field-label" for="categorySelect">Category</label>
+          <select id="categorySelect">
+            <option value="Social Replay">Social Replay</option>
+            <option value="What-If Catastrophe">What-If Catastrophe</option>
+            <option value="Tiny Task Dread">Tiny Task Dread</option>
+            <option value="2AM Existential">2AM Existential</option>
+          </select>
+        </div>
+        <div class="form-col">
+          <label class="field-label" for="noiseSlider">Noise level: <output id="noiseOut" for="noiseSlider">3</output></label>
+          <input type="range" id="noiseSlider" min="1" max="5" step="1" value="3" />
+          <div class="slider-scale" aria-hidden="true">
+            <span>a murmur</span>
+            <span>full 3AM broadcast</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Jar it</button>
+        <button type="button" id="clearExamples" class="btn btn-ghost" hidden>Clear examples</button>
+      </div>
+    </form>
+
+    <div id="thoughtList" class="thought-list" aria-live="polite"></div>
+    <p id="emptyJar" class="empty-note" hidden>The jar is empty. Suspiciously quiet. Enjoy it while it lasts.</p>
+  </section>
+
+  <!-- ============ 3. NIGHTSTAND LEDGER ============ -->
+  <section class="panel" id="ledgerPanel" aria-labelledby="ledgerHeading">
+    <div class="panel-head">
+      <h2 id="ledgerHeading">Nightstand Ledger</h2>
+      <p class="panel-sub">The honest accounting of tonight's mental weather.</p>
+    </div>
+    <div class="ledger-grid">
+      <div class="ledger-card">
+        <span class="ledger-num" id="activeCount">0</span>
+        <span class="ledger-label">Active Ghosts</span>
+      </div>
+      <div class="ledger-card">
+        <span class="ledger-num" id="dissolvedCount">0</span>
+        <span class="ledger-label">Dissolved Spirals</span>
+      </div>
+      <div class="ledger-card ledger-wide">
+        <span class="ledger-num ledger-cat" id="topCategory">—</span>
+        <span class="ledger-label">Most common spiral</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ QUIET ARCHIVE ============ -->
+  <section class="panel" id="archivePanel" aria-labelledby="archiveHeading">
+    <div class="panel-head">
+      <h2 id="archiveHeading">Quiet Archive</h2>
+      <p class="panel-sub">Ghosts that got talked down. They're just receipts now.</p>
+    </div>
+    <div id="archiveList" class="archive-list"></div>
+    <p id="emptyArchive" class="empty-note" hidden>Nothing dissolved yet. The first ghost is always the hardest.</p>
+  </section>
+
+</main>
+
+<!-- ============ 2. TALK THE GHOST DOWN ============ -->
+<div id="drawerOverlay" class="drawer-overlay" hidden></div>
+<aside id="drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+  <div class="drawer-sheet" id="drawerSheet">
+    <button type="button" class="drawer-close" id="drawerClose" aria-label="Close drawer">✕</button>
+
+    <header class="drawer-head">
+      <h2 id="drawerTitle">Talk the Ghost Down</h2>
+      <p class="drawer-ghost" id="drawerThought">&nbsp;</p>
+      <p class="drawer-meta" id="drawerMeta"></p>
+    </header>
+
+    <ol class="steps">
+      <!-- Step 1 -->
+      <li class="step" id="step1">
+        <h3><span class="step-num">1</span> Name the scream, then the truth</h3>
+        <div class="step-body">
+          <div class="vs">
+            <div class="vs-col">
+              <label class="field-label" for="screamInput">What my brain screams will happen</label>
+              <textarea id="screamInput" rows="2" maxlength="300" placeholder="Total social collapse. Nobody ever texts back again."></textarea>
+            </div>
+            <div class="vs-vs" aria-hidden="true">vs.</div>
+            <div class="vs-col">
+              <label class="field-label" for="truthInput">What will actually happen</label>
+              <textarea id="truthInput" rows="2" maxlength="300" placeholder="Awkward blip. Forgotten by lunch. Nobody is keeping score but you."></textarea>
+            </div>
+          </div>
+          <div class="step-actions">
+            <button type="button" class="btn btn-primary" data-next="2">That's the truth</button>
+          </div>
+        </div>
+      </li>
+
+      <!-- Step 2 -->
+      <li class="step" id="step2" hidden>
+        <h3><span class="step-num">2</span> The 5 / 5 test</h3>
+        <div class="step-body">
+          <p class="step-q">Will this matter in 5 days?</p>
+          <div class="pills" data-pillgroup="fiveDays">
+            <button type="button" class="pill" data-value="no">Nope</button>
+            <button type="button" class="pill" data-value="sorta">Regrettably, sorta</button>
+          </div>
+          <p class="step-q">Will this matter in 5 months?</p>
+          <div class="pills" data-pillgroup="fiveMonths">
+            <button type="button" class="pill" data-value="no">Not a chance</button>
+            <button type="button" class="pill" data-value="sorta">Ha. No, but sure</button>
+          </div>
+          <div class="step-actions">
+            <button type="button" class="btn btn-back" data-back="1">Back</button>
+            <button type="button" class="btn btn-primary" data-next="3">Perspective acquired</button>
+          </div>
+        </div>
+      </li>
+
+      <!-- Step 3 -->
+      <li class="step" id="step3" hidden>
+        <h3><span class="step-num">3</span> One tiny step, or dissolve it</h3>
+        <div class="step-body">
+          <label class="field-label" for="tinyStepInput">One tiny 2-minute physical step</label>
+          <input type="text" id="tinyStepInput" maxlength="140" placeholder="Text one sentence back. Or just stand up and drink water." />
+
+          <div class="dissolve-zone">
+            <p class="dissolve-hint">No step needed? Hold the button and let the ghost go.</p>
+            <button type="button" id="dissolveBtn" class="dissolve-btn">
+              <span class="dissolve-fill" aria-hidden="true"></span>
+              <span class="dissolve-text">Hold 2 seconds to dissolve ghost</span>
+            </button>
+            <div class="hold-progress" aria-hidden="true"><div id="holdBar" class="hold-bar"></div></div>
+          </div>
+
+          <div class="step-actions">
+            <button type="button" class="btn btn-back" data-back="2">Back</button>
+            <button type="button" class="btn btn-primary" id="finishStepBtn">Log the step & dissolve</button>
+          </div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</aside>
+
+<div id="toast" class="toast" hidden></div>
+
+<footer class="footer">
+  <p>Nothing here diagnoses anything. It's just a lamp, a jar, and a very patient notebook. All data lives in your own browser.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
